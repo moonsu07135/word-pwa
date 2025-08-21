@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>단어 검색기 (뜻 + 이미지 + 발음)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  
+  <!-- PWA 필수 설정 -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0078d4" />
+  <link rel="icon" href="icon-512.png" type="image/png" />
+</head>
+<body>
+  <h1>📖 단어 검색기</h1>
+
+  <input type="text" id="termInput" placeholder="단어를 입력하세요" />
+  <button onclick="searchTerm()">검색</button>
+  <button onclick="playPronunciation()">🔊 발음 듣기</button>
+
+  <div id="definition"></div>
+  <div id="images"></div>
+
+  <script src="script.js"></script>
+
+  <!-- ✅ 서비스 워커 등록 코드 -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js')
+        .then(reg => console.log('서비스 워커 등록됨 ✅', reg))
+        .catch(err => console.error('서비스 워커 등록 실패 ❌', err));
+    }
+  </script>
+</body>
+</html>
+
